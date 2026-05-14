@@ -1,0 +1,62 @@
+# Development Environment Configuration for Core Network
+# Copy this file to dev.tfvars and customize for your environment
+
+# Project Configuration
+project_name = "Example"
+environment  = "dev"
+region       = "us-east-1"
+availability_zones = ["us-east-1a", "us-east-1b"]
+
+# Terraform State Configuration
+terraform_state_bucket = "your-company-terraform-state-dev"  # Change this to your S3 bucket
+
+# Dynamic IP Configuration - Secure network generation
+# Note: VPC CIDR is dynamically generated - no hardcoded IPs in Git!
+ip_generation_version = "v1.0"
+use_class_a = true                          # Use 10.x.x.x range
+enable_ip_validation = true                 # Validate generated ranges
+store_allocation_in_ssm = true              # Store metadata in SSM for reference
+generate_allocation_report = true           # Generate report for dev debugging
+
+# Optional: Override for development debugging (normally leave empty)
+# override_vpc_cidr = "10.100.0.0/16"      # Uncomment only if needed for debugging
+
+# Resource Ownership & Tagging
+owner       = "DevOps Team"
+cost_center = "Engineering"
+application = "Example Platform"
+
+# Cost Optimization for Development
+single_nat_gateway = true               # Single NAT Gateway to save costs
+enable_flow_logs = false                # Disable flow logs to reduce costs
+flow_logs_retention_days = 1            # Minimal retention
+enable_cloudwatch_dashboard = true      # Keep dashboards for monitoring
+enable_aws_config = false               # Disable Config to save costs
+
+# IPv6 Support
+enable_ipv6 = true
+
+# DNS Configuration
+enable_dns_hostnames = true
+enable_dns_support = true
+enable_private_hosted_zone = true
+private_domain_name = "internal.example.com"
+
+# VPN Configuration for Core Network
+enable_vpn                    = false    # Set to true if you need VPN access
+vpn_split_tunnel             = true
+vpn_enable_internet_access   = false
+vpn_enable_cross_vpc_access  = false    # Enable if dev VPN should access staging/prod
+
+# Cross-Environment Access (optional)
+# terraform_state_bucket_staging = "your-company-terraform-state-staging"
+# terraform_state_bucket_prod = "your-company-terraform-state-prod"
+
+# Common Tags Applied to All Resources
+tags = {
+  "Terraform"     = "true"
+  "Purpose"       = "Development"
+  "AutoShutdown"  = "true"              # Can be shut down automatically
+  "CostCenter"    = "Engineering"
+  "Team"          = "DevOps"
+}

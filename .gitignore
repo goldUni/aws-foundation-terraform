@@ -1,0 +1,272 @@
+# Terraform AWS Foundation - Git Ignore File
+
+# ===================================
+# TERRAFORM FILES
+# ===================================
+
+# Terraform state files - NEVER commit these!
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform plan files
+*.tfplan
+tfplan
+
+# Terraform variable files with sensitive data
+terraform.tfvars
+*terraform.tfvars
+!environments/*.tfvars    # Keep environment config templates
+!**/environments/*.tfvars
+!*.tfvars.example         # Keep example files
+*.auto.tfvars
+
+# Terraform CLI configuration files
+.terraformrc
+terraform.rc
+
+# Terraform directories
+.terraform/
+.terraform.lock.hcl
+
+# Terraform crash log files
+crash.log
+crash.*.log
+
+# Terraform override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ===================================
+# AWS CREDENTIALS AND SECRETS
+# ===================================
+
+# AWS credentials - NEVER commit these!
+.aws/
+aws.conf
+*credentials*
+*.pem
+*.key
+
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# Secrets and sensitive configuration
+secrets/
+secrets.yml
+secrets.yaml
+secrets.json
+*secret*
+*password*
+*private*
+
+# ===================================
+# CI/CD
+# ===================================
+
+# CircleCI local CLI
+.circleci/local_build/
+
+# GitHub Actions artifacts
+deployment-results.txt
+plan-summary.txt
+
+# Build outputs
+build/
+dist/
+target/
+
+# ===================================
+# DEVELOPMENT TOOLS
+# ===================================
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# JetBrains IDEs
+*.iml
+*.ipr
+*.iws
+
+# Visual Studio Code
+*.code-workspace
+
+# Vim/Neovim
+*.swn
+.netrwhist
+
+# Emacs
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ===================================
+# OPERATING SYSTEM FILES
+# ===================================
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ===================================
+# LANGUAGE SPECIFIC
+# ===================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.dylib
+*.test
+*.out
+vendor/
+
+# ===================================
+# LOGS AND TEMPORARY FILES
+# ===================================
+
+# Log files
+*.log
+*.log.*
+logs/
+log/
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
+*.cache
+
+# Backup files
+*.bak
+*.backup
+*.orig
+
+# ===================================
+# DOCUMENTATION
+# ===================================
+
+# Generated documentation
+docs/_build/
+docs/.doctrees/
+site/
+
+# ===================================
+# CUSTOM PROJECT EXCLUSIONS
+# ===================================
+
+# Local development overrides
+local.tf
+local.tfvars
+dev-local.tfvars
+
+# Personal notes and scratchpad
+NOTES.md
+TODO.md
+scratchpad/
+scratch/
+
+# Local testing directories
+test-*
+testing/
+sandbox/
+
+# Temporary infrastructure for testing
+temp-infra/
+
+# Personal overrides
+personal-*
+
+# Local Terraform backend override
+backend-override.tf
+
+# Generated key files
+ssh-keys/
+certificates/
+
+# Local development scripts
+dev-scripts/
+personal-scripts/
+
+# ===================================
+# SECURITY SCANNING RESULTS
+# ===================================
+
+# Security scan results
+security-scan-*
+*.security-report
+tfsec-results.json
+checkov-results.json
+
+# ===================================
+# PERFORMANCE AND PROFILING
+# ===================================
+
+# Terraform performance logs
+.terraform-performance/
+terraform-performance.log
+
+# ===================================
+# ARCHIVE FILES
+# ===================================
+
+# Archive files
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Exception: Keep example archives if they exist
+!example.zip
+!sample.tar.gz
+
+# ===================================
+# END OF FILE
+# ===================================

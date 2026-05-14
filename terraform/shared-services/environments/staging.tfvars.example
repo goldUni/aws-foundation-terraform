@@ -1,0 +1,53 @@
+# Staging Environment Configuration for Shared Services
+# Copy this file to staging.tfvars and customize for your environment
+
+# Project Configuration
+project_name = "Example"
+environment  = "staging"
+region       = "us-east-1"
+
+# Terraform State Configuration
+terraform_state_bucket = "your-company-terraform-state-staging"
+core_network_state_key = "infrastructure/core-network/staging/terraform.tfstate"
+
+# ECS Cluster Configuration
+enable_container_insights = true
+capacity_providers        = ["FARGATE", "FARGATE_SPOT"]
+
+# ECR Registry Configuration
+ecr_repositories = [
+  "webapp",
+  "api-service",
+  "worker-service"
+]
+enable_image_scanning = true
+image_retention_count = 30  # Keep last 30 images in staging
+
+# Monitoring Configuration
+enable_budgets = true
+monthly_budget_limit = 500  # $500/month alert threshold
+
+# S3 Configuration
+enable_s3_versioning = true   # Enable versioning in staging
+s3_lifecycle_enabled = true
+s3_transition_days   = 30     # Transition to IA after 30 days
+s3_expiration_days   = 90     # Delete after 90 days
+
+# Security Configuration
+enable_guardduty    = true    # Enable GuardDuty in staging
+enable_security_hub = true    # Enable Security Hub in staging
+enable_waf          = true    # Enable WAF in staging
+
+# Resource Ownership & Tagging
+owner       = "DevOps Team"
+cost_center = "Engineering"
+application = "Example Platform"
+
+# Common Tags
+tags = {
+  "Terraform"  = "true"
+  "Purpose"    = "Staging"
+  "CostCenter" = "Engineering"
+  "Team"       = "DevOps"
+  "Backup"     = "true"
+}

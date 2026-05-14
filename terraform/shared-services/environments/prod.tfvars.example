@@ -1,0 +1,55 @@
+# Production Environment Configuration for Shared Services
+# Copy this file to prod.tfvars and customize for your environment
+
+# Project Configuration
+project_name = "Example"
+environment  = "prod"
+region       = "us-east-1"
+
+# Terraform State Configuration
+terraform_state_bucket = "your-company-terraform-state-prod"
+core_network_state_key = "infrastructure/core-network/prod/terraform.tfstate"
+
+# ECS Cluster Configuration
+enable_container_insights = true
+capacity_providers        = ["FARGATE"]  # Only FARGATE for prod (no SPOT)
+
+# ECR Registry Configuration
+ecr_repositories = [
+  "webapp",
+  "api-service",
+  "worker-service"
+]
+enable_image_scanning = true
+image_retention_count = 100  # Keep last 100 images in prod
+
+# Monitoring Configuration
+enable_budgets = true
+monthly_budget_limit = 2000  # $2000/month alert threshold
+
+# S3 Configuration
+enable_s3_versioning = true   # Enable versioning in prod
+s3_lifecycle_enabled = true
+s3_transition_days   = 90     # Transition to IA after 90 days
+s3_expiration_days   = 365    # Delete after 1 year
+
+# Security Configuration
+enable_guardduty    = true    # Enable GuardDuty in prod
+enable_security_hub = true    # Enable Security Hub in prod
+enable_waf          = true    # Enable WAF in prod
+
+# Resource Ownership & Tagging
+owner       = "DevOps Team"
+cost_center = "Production"
+application = "Example Platform"
+
+# Common Tags
+tags = {
+  "Terraform"   = "true"
+  "Purpose"     = "Production"
+  "CostCenter"  = "Production"
+  "Team"        = "DevOps"
+  "Backup"      = "daily"
+  "Monitoring"  = "critical"
+  "Compliance"  = "required"
+}

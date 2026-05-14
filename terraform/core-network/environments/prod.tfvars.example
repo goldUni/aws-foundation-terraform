@@ -1,0 +1,57 @@
+# Production Environment Configuration for Core Network
+# Copy this file to prod.tfvars and customize for your environment
+
+# Project Configuration
+project_name = "Example"
+environment  = "prod"
+region       = "us-east-1"
+availability_zones = ["us-east-1a", "us-east-1b", "us-east-1c"]  # Use 3 AZs for HA
+
+# Terraform State Configuration
+terraform_state_bucket = "your-company-terraform-state-prod"  # Change this to your S3 bucket
+terraform_state_bucket_dev = "your-company-terraform-state-dev"  # For cross-environment access
+
+# Dynamic IP Configuration
+ip_generation_version = "v1.0"
+use_class_a = true
+enable_ip_validation = true
+store_allocation_in_ssm = true
+generate_allocation_report = false
+
+# Resource Ownership & Tagging
+owner       = "DevOps Team"
+cost_center = "Production"
+application = "Example Platform"
+
+# Production Configuration - High Availability & Security
+single_nat_gateway = false              # Multi-AZ NAT Gateways for HA
+enable_flow_logs = true                 # Enable flow logs for security
+flow_logs_retention_days = 30           # Longer retention for compliance
+enable_cloudwatch_dashboard = true
+enable_aws_config = true                # Enable Config for compliance
+
+# IPv6 Support
+enable_ipv6 = true
+
+# DNS Configuration
+enable_dns_hostnames = true
+enable_dns_support = true
+enable_private_hosted_zone = true
+private_domain_name = "internal.example.com"
+
+# VPN Configuration
+enable_vpn                    = false    # Usually not needed in prod
+vpn_split_tunnel             = true
+vpn_enable_internet_access   = false
+vpn_enable_cross_vpc_access  = false
+
+# Common Tags Applied to All Resources
+tags = {
+  "Terraform"     = "true"
+  "Purpose"       = "Production"
+  "CostCenter"    = "Production"
+  "Team"          = "DevOps"
+  "Backup"        = "daily"
+  "Monitoring"    = "critical"
+  "Compliance"    = "required"
+}

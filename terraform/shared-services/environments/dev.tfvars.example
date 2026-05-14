@@ -1,0 +1,53 @@
+# Development Environment Configuration for Shared Services
+# Copy this file to dev.tfvars and customize for your environment
+
+# Project Configuration
+project_name = "Example"
+environment  = "dev"
+region       = "us-east-1"
+
+# Terraform State Configuration
+terraform_state_bucket = "your-company-terraform-state-dev"
+core_network_state_key = "infrastructure/core-network/dev/terraform.tfstate"
+
+# ECS Cluster Configuration
+enable_container_insights = true
+capacity_providers        = ["FARGATE", "FARGATE_SPOT"]
+
+# ECR Registry Configuration
+ecr_repositories = [
+  "webapp",
+  "api-service",
+  "worker-service"
+]
+enable_image_scanning = true
+image_retention_count = 10  # Keep last 10 images in dev
+
+# Monitoring Configuration
+enable_budgets = false  # Disable budgets in dev to save costs
+monthly_budget_limit = 100  # $100/month alert threshold
+
+# S3 Configuration
+enable_s3_versioning = false  # Disable versioning in dev
+s3_lifecycle_enabled = true
+s3_transition_days   = 7      # Transition to IA after 7 days
+s3_expiration_days   = 30     # Delete after 30 days in dev
+
+# Security Configuration
+enable_guardduty    = false   # Disable GuardDuty in dev
+enable_security_hub = false   # Disable Security Hub in dev
+enable_waf          = false   # Disable WAF in dev
+
+# Resource Ownership & Tagging
+owner       = "DevOps Team"
+cost_center = "Engineering"
+application = "Example Platform"
+
+# Common Tags
+tags = {
+  "Terraform"    = "true"
+  "Purpose"      = "Development"
+  "AutoShutdown" = "true"
+  "CostCenter"   = "Engineering"
+  "Team"         = "DevOps"
+}
