@@ -10,7 +10,7 @@ A production-ready, modular Terraform infrastructure template for AWS that imple
 
 ---
 
-## What is This?
+## What is this project?
 
 This project provides a **complete AWS infrastructure foundation** that you can use as a starting point for your own production environments. It's based on real-world production experience and implements industry best practices for:
 
